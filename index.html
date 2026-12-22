@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie - Online Food Delivery</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" type="image/png">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="logo">Foodie<span>.</span></div>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#restaurants">Restaurants</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <button class="cart" onclick="goToCart()">
+            🛒 Cart (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Hungry? Order Your Favourite Food.</h1>
+            <p>Delicious food delivered straight to your door.</p>
+
+            <div class="search-box">
+                <input type="text" id="search" placeholder="Search restaurants...">
+                <button onclick="searchFood()">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+
+    <section class="categories">
+        <h2>What's on your mind?</h2>
+
+        <div class="category-list">
+
+            <div class="category" onclick="filterFood('all')">
+                🍽️ All
+            </div>
+
+            <div class="category" onclick="filterFood('pizza')">
+                🍕 Pizza
+            </div>
+
+            <div class="category" onclick="filterFood('burger')">
+                🍔 Burger
+            </div>
+
+            <div class="category" onclick="filterFood('noodles')">
+                🍜 Noodles
+            </div>
+
+            <div class="category" onclick="filterFood('dessert')">
+                🍰 Desserts
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Restaurants -->
+    <section class="restaurants" id="restaurants">
+        <h2>Popular Restaurants</h2>
+
+        <div class="filter-section">
+            <h3>Filter by Rating</h3>
+
+            <button onclick="filterRating('all')">All</button>
+
+            <button onclick="filterRating(4.5)">4.5+ ⭐</button>
+
+            <button onclick="filterRating(4.0)">4.0+ ⭐</button>
+
+            <button onclick="filterRating(3.5)">3.5+ ⭐</button>
+        </div>
+
+
+        <div class="food-container" id="food-container" data-rating="4.5">
+
+            <div class="food-card" data-category="pizza">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500" alt="Pizza">
+                <div class="food-info">
+                    <h3>Pizza Paradise</h3>
+                    <p>Italian, Pizza</p>
+                    <span>⭐ 4.5 | 30 mins</span>
+                    <h4>₹249</h4>
+                    <button onclick="addToCart('Pizza Paradise', 249)">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="food-card" data-category="burger" data-rating="4.3">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500" alt="Burger">
+                <div class="food-info">
+                    <h3>Burger House</h3>
+                    <p>Burgers, Fast Food</p>
+                    <span>⭐ 4.3 | 25 mins</span>
+                    <h4>₹149</h4>
+                    <button onclick="addToCart('Burger House', 149)">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="food-card" data-category="noodles" data-rating="5">
+                <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=500" alt="Noodles">
+                <div class="food-info">
+                    <h3>Chinese Corner</h3>
+                    <p>Chinese, Noodles</p>
+                    <span>⭐ 5.0 | 35 mins</span>
+                    <h4>₹199</h4>
+                    <button onclick="addToCart('Chinese Corner', 199)">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Shopping Cart -->
+    <section class="cart-section" id="my-cart">
+        <h2>My Cart 🛒</h2>
+
+        <div id="cart-items">
+            Your cart is empty.
+        </div>
+
+        <h3>Total: ₹<span id="total-price">0</span></h3>
+    </section>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section" id="checkout">
+
+        <h2>Secure Checkout 🛒</h2>
+
+        <div class="checkout-container">
+
+            <!-- Delivery Address -->
+            <div class="checkout-box">
+                <h3>📍 Delivery Address</h3>
+
+                <input type="text" id="customer-name" placeholder="Enter your name">
+
+                <input type="text" id="customer-phone" placeholder="Mobile number">
+
+                <textarea id="customer-address" placeholder="Enter your full address"></textarea>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="checkout-box">
+                <h3>Order Summary</h3>
+
+                <div id="checkout-items">
+                    Your cart is empty.
+                </div>
+
+                <div class="bill">
+                    <p>Item Total: <span id="item-total">₹0</span></p>
+                    <p>Delivery Fee: <span>₹30</span></p>
+                    <p>Platform Fee: <span>₹5</span></p>
+
+                    <hr>
+
+                    <h3>
+                        To Pay:
+                        <span id="final-total">₹0</span>
+                    </h3>
+                </div>
+
+                <button onclick="placeOrder()" class="order-btn">
+                    Place Order
+                </button>
+
+                <p id="order-message"></p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+    <footer class="footer">
+        <h2>🍔 Foodie</h2>
+        <p>Good Food. Good Mood.</p>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#restaurants">Restaurants</a>
+            <a href="#my-cart">My Cart</a>
+            <a href="#checkout">Checkout</a>
+        </div>
+
+        <p>© 2026 Foodie. Made with ❤️ for food lovers.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
